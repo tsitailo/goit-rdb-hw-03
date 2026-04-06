@@ -1,0 +1,31 @@
+#1
+SELECT * FROM homework_3.products;
+
+SELECT name, phone
+FROM homework_3.shippers;
+
+#2
+SELECT
+    ROUND(AVG(price), 2) AS avg_price,
+    MAX(price) AS max_price,
+    MIN(price) AS min_price
+FROM homework_3.products;
+
+#3
+SELECT DISTINCT category_id, price
+FROM homework_3.products
+ORDER BY price DESC
+LIMIT 10;
+
+#4
+SELECT COUNT(*) AS products_count
+FROM homework_3.products
+WHERE price BETWEEN 20 AND 100;
+
+#5
+SELECT
+    supplier_id,
+    COUNT(*) AS products_count,
+    ROUND(AVG(price), 2) AS avg_price
+FROM homework_3.products
+GROUP BY supplier_id;
